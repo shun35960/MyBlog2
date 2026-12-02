@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -20,11 +21,12 @@ import com.example.MyBlog.Config.MarkdownConfig;
 import com.example.MyBlog.Config.SecurityConfig;
 import com.example.MyBlog.Entity.Article;
 import com.example.MyBlog.Entity.Series;
+import com.example.MyBlog.Service.AgentContentService;
 import com.example.MyBlog.Service.MyBlogService;
 import com.example.MyBlog.Service.SeriesService;
 
 @WebMvcTest(IndexController.class)
-@Import({MarkdownConfig.class, SecurityConfig.class})
+@Import({MarkdownConfig.class, SecurityConfig.class, AgentContentService.class})
 @TestPropertySource(properties = "myblog.about.article-id=aboutArticleId")
 class IndexControllerTest {
 
@@ -166,5 +168,96 @@ class IndexControllerTest {
                 .andExpect(model().attribute("series", series))
                 .andExpect(model().attribute("articleViews", hasSize(2)))
                 .andExpect(model().attributeExists("renderedDescription"));
+    }
+
+    // --- Agent 向け: Link / Vary ヘッダー ---
+
+    @Test
+    void index_HTML応答にLinkヘッダーとVaryヘッダーが付く() throws Exception {
+        // Arrange
+        when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of());
+
+        // Act & Assert
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("index"))
+                .andExpect(header().string("Link", containsString("</sitemap.xml>; rel=\"describedby\"")))
+                .andExpect(header().string("Link", containsString("</llms.txt>; rel=\"describedby\"")))
+                .andExpect(header().stringValues("Vary", hasItem("Accept")));
+    }
+
+    @Test
+    void index_ブラウザのAcceptでは従来どおりHTMLを返す() throws Exception {
+        // Arrange
+        when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of());
+
+        // Act & Assert
+        mockMvc.perform(get("/")
+                        .header("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("index"));
+    }
+
+    // --- Agent 向け: Markdown ネゴシエーション ---
+
+    @Test
+    void index_AcceptがMarkdownならサイト概要と公開記事一覧をMarkdownで返す() throws Exception {
+        // Arrange
+        List<Article> articles = List.of(
+                new Article("id1", "タイトル1", "内容1", true, null, new Date())
+        );
+        when(myBlogService.findArticlePublishedTrue()).thenReturn(articles);
+
+        // Act & Assert
+        mockMvc.perform(get("/").accept(MediaType.TEXT_MARKDOWN))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_MARKDOWN))
+                .andExpect(content().string(containsString("## 記事")))
+                .andExpect(content().string(containsString("- [タイトル1](https://p49e.com/ViewDescription/id1)")))
+                .andExpect(header().stringValues("Vary", hasItem("Accept")))
+                .andExpect(header().string("Link", containsString("rel=\"describedby\"")));
+    }
+
+    @Test
+    void viewDescription_AcceptがMarkdownなら保存されたMarkdown本文を返す() throws Exception {
+        // Arrange
+        Article article = new Article("id1", "タイトル1", "## 見出し\n本文", true, null, new Date());
+        when(myBlogService.findPublishedArticleById("id1")).thenReturn(article);
+
+        // Act & Assert
+        mockMvc.perform(get("/ViewDescription/id1").accept(MediaType.TEXT_MARKDOWN))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_MARKDOWN))
+                .andExpect(content().string(containsString("# タイトル1\n")))
+                .andExpect(content().string(containsString("## 見出し\n本文")))
+                .andExpect(header().stringValues("Vary", hasItem("Accept")));
+
+        verify(myBlogService).findPublishedArticleById("id1");
+    }
+
+    @Test
+    void viewDescription_AcceptがMarkdownで記事が非公開または存在しない場合は404() throws Exception {
+        // Arrange
+        when(myBlogService.findPublishedArticleById("draft1"))
+                .thenThrow(new IllegalArgumentException("Article not found id =draft1"));
+
+        // Act & Assert
+        mockMvc.perform(get("/ViewDescription/draft1").accept(MediaType.TEXT_MARKDOWN))
+                .andExpect(status().isNotFound())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_MARKDOWN));
+    }
+
+    @Test
+    void viewDescription_HTML応答にVaryヘッダーが付きLinkヘッダーは付かない() throws Exception {
+        // Arrange
+        Article article = new Article("id1", "タイトル1", "本文", true, null, new Date());
+        when(myBlogService.findPublishedArticleById("id1")).thenReturn(article);
+
+        // Act & Assert
+        mockMvc.perform(get("/ViewDescription/id1"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("ViewDescription"))
+                .andExpect(header().stringValues("Vary", hasItem("Accept")))
+                .andExpect(header().doesNotExist("Link"));
     }
 }
