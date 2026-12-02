@@ -1,5 +1,6 @@
 package com.example.MyBlog.Controller;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -10,6 +11,9 @@ import com.vladsch.flexmark.util.ast.Node;
 import lombok.RequiredArgsConstructor;
 import org.owasp.html.PolicyFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +21,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.example.MyBlog.Entity.Article;
 import com.example.MyBlog.Entity.Series;
+import com.example.MyBlog.Service.AgentContentService;
 import com.example.MyBlog.Service.MyBlogService;
 import com.example.MyBlog.Service.SeriesService;
 
@@ -34,6 +39,10 @@ public class IndexController {
     private final Parser markdownParser;
     private final HtmlRenderer htmlRenderer;
     private final PolicyFactory htmlSanitizationPolicy;
+    private final AgentContentService agentContentService;
+
+    /** Markdown 版の応答の Content-Type(文字化け防止のため charset を明示する) */
+    private static final MediaType TEXT_MARKDOWN_UTF8 = new MediaType(MediaType.TEXT_MARKDOWN, StandardCharsets.UTF_8);
 
     @Value("${myblog.about.article-id}")
     private String aboutArticleId;
@@ -51,6 +60,14 @@ public class IndexController {
         model.addAttribute("seriesTitles", seriesTitles);
         model.addAttribute("Indextitle", "ようこそ");
         return "index"; // index.htmlを返す
+    }
+
+    // Accept: text/markdown のとき、トップページを Markdown(サイト概要と公開記事一覧)で返す。
+    // produces を指定したマッピングは Accept が text/markdown を明示した場合にだけ選ばれ、
+    // ブラウザ等(text/html や */*)は従来どおり上の index() が処理する。
+    @GetMapping(value = "/", produces = MediaType.TEXT_MARKDOWN_VALUE)
+    public ResponseEntity<String> indexMarkdown() {
+        return markdownResponse(HttpStatus.OK, agentContentService.siteIndexMarkdown());
     }
 
     //~/Series -> 未ログイン者向けのシリーズ一覧(管理機能なし)
@@ -107,6 +124,26 @@ public class IndexController {
         model.addAttribute("article", article);
         model.addAttribute("renderedHtmlContent", sanitizedHtmlContent);
         return "ViewDescription"; // ViewDescription.htmlを返す
+    }
+
+    // Accept: text/markdown のとき、公開記事を Markdown で返す。
+    // 記事本文は Markdown で保存されているため、変換せずにそのまま配信する。
+    // 下書き・存在しない記事は HTML 版と同様に 404 とする。
+    @GetMapping(value = "/ViewDescription/{id}", produces = MediaType.TEXT_MARKDOWN_VALUE)
+    public ResponseEntity<String> viewDescriptionMarkdown(@PathVariable String id) {
+        Article article;
+        try {
+            article = myBlogService.findPublishedArticleById(id);
+        } catch (IllegalArgumentException e) {
+            return markdownResponse(HttpStatus.NOT_FOUND, "# Not Found\n\n記事が見つかりません。\n");
+        }
+        return markdownResponse(HttpStatus.OK, agentContentService.articleMarkdown(article));
+    }
+
+    private ResponseEntity<String> markdownResponse(HttpStatus status, String body) {
+        return ResponseEntity.status(status)
+                .contentType(TEXT_MARKDOWN_UTF8)
+                .body(body);
     }
 
 }
