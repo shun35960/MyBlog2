@@ -129,7 +129,9 @@ public class SeriesServiceTest {
     @Test
     void deleteSeries_所属記事の紐付けが解除されてからシリーズが削除される() {
         // Arrange
-        Article article = new Article("a1", "Title 1", "Content 1", true, "s1", new Date());
+        Date createdAt = new Date(1_700_000_000_000L);
+        Date updatedAt = new Date(1_700_100_000_000L);
+        Article article = new Article("a1", "Title 1", "Content 1", true, "s1", createdAt, updatedAt);
         when(myBlogRepository.findBySeriesId("s1")).thenReturn(List.of(article));
 
         // Act
@@ -140,6 +142,8 @@ public class SeriesServiceTest {
         verify(myBlogRepository).save(captor.capture());
         assertNull(captor.getValue().seriesId());
         assertEquals("a1", captor.getValue().id());
+        assertEquals(createdAt, captor.getValue().createdAt());
+        assertEquals(updatedAt, captor.getValue().updatedAt());
         verify(seriesRepository).deleteById("s1");
     }
 

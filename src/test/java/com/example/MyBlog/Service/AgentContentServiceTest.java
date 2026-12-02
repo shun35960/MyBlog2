@@ -24,6 +24,7 @@ class AgentContentServiceTest {
 
     private static final Date OLD = Date.from(Instant.parse("2026-11-01T00:00:00Z"));
     private static final Date NEW = Date.from(Instant.parse("2026-12-01T03:04:05.678Z"));
+    private static final Date UPDATED = Date.from(Instant.parse("2026-12-10T01:02:03Z"));
 
     private MyBlogService myBlogService;
     private AgentContentService service;
@@ -47,8 +48,8 @@ class AgentContentServiceTest {
     @Test
     void sitemapXml_トップページと公開記事のURLを新しい順で含む() {
         when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
-                new Article("old", "古い記事", "本文", true, null, OLD),
-                new Article("new", "新しい記事", "本文", true, null, NEW)
+                new Article("old", "古い記事", "本文", true, null, OLD, OLD),
+                new Article("new", "新しい記事", "本文", true, null, NEW, NEW)
         ));
 
         String xml = service.sitemapXml();
@@ -68,10 +69,64 @@ class AgentContentServiceTest {
     }
 
     @Test
+    void sitemapXml_記事のlastmodにupdatedAtを使い未設定の記事はlastmodを省略する() {
+        when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
+                new Article("updated", "更新済み記事", "本文", true, null, OLD, UPDATED),
+                new Article("legacy", "既存記事", "本文", true, null, NEW, null)
+        ));
+
+        String xml = service.sitemapXml();
+
+        // トップページの lastmod は updatedAt を含めた最新日時(UPDATED)
+        assertThat(xml).contains(
+                "  <url>\n"
+                        + "    <loc>https://p49e.com/</loc>\n"
+                        + "    <lastmod>2026-12-10T10:02:03+09:00</lastmod>\n"
+                        + "  </url>");
+        // updatedAt がある記事は createdAt(OLD) ではなく updatedAt(UPDATED) を使う
+        assertThat(xml).contains(
+                "  <url>\n"
+                        + "    <loc>https://p49e.com/ViewDescription/updated</loc>\n"
+                        + "    <lastmod>2026-12-10T10:02:03+09:00</lastmod>\n"
+                        + "  </url>");
+        // updatedAt が null の記事は createdAt へフォールバックせず lastmod を省略する
+        assertThat(xml).contains(
+                "  <url>\n"
+                        + "    <loc>https://p49e.com/ViewDescription/legacy</loc>\n"
+                        + "  </url>");
+        assertThat(xml).doesNotContain("<lastmod>2026-12-01T12:04:05+09:00</lastmod>");
+        assertThat(xml).doesNotContain("<lastmod>2026-11-01T09:00:00+09:00</lastmod>");
+    }
+
+    @Test
+    void sitemapXml_全記事のupdatedAtがnullでもトップページのlastmodには最新のcreatedAtを使う() {
+        when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
+                new Article("old", "古い記事", "本文", true, null, OLD, null),
+                new Article("new", "新しい記事", "本文", true, null, NEW, null)
+        ));
+
+        String xml = service.sitemapXml();
+
+        assertThat(xml).contains(
+                "  <url>\n"
+                        + "    <loc>https://p49e.com/</loc>\n"
+                        + "    <lastmod>2026-12-01T12:04:05+09:00</lastmod>\n"
+                        + "  </url>");
+        assertThat(xml).contains(
+                "  <url>\n"
+                        + "    <loc>https://p49e.com/ViewDescription/new</loc>\n"
+                        + "  </url>");
+        assertThat(xml).contains(
+                "  <url>\n"
+                        + "    <loc>https://p49e.com/ViewDescription/old</loc>\n"
+                        + "  </url>");
+    }
+
+    @Test
     void sitemapXml_XMLとして妥当である() {
         when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
-                new Article("a&b", "記事", "本文", true, null, NEW),
-                new Article("no-date", "日付なし", "本文", true, null, null)
+                new Article("a&b", "記事", "本文", true, null, NEW, NEW),
+                new Article("no-date", "日付なし", "本文", true, null, null, null)
         ));
 
         String xml = service.sitemapXml();
@@ -96,7 +151,7 @@ class AgentContentServiceTest {
     @Test
     void sitemapXml_IDのない記事は含めない() {
         when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
-                new Article(null, "IDなし", "本文", true, null, NEW)
+                new Article(null, "IDなし", "本文", true, null, NEW, NEW)
         ));
 
         assertThat(service.sitemapXml()).doesNotContain("/ViewDescription/");
@@ -107,7 +162,7 @@ class AgentContentServiceTest {
     @Test
     void siteIndexMarkdown_サイト概要と公開記事のリンク一覧を含む() {
         when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
-                new Article("id1", "記事[1]", "本文", true, null, NEW)
+                new Article("id1", "記事[1]", "本文", true, null, NEW, NEW)
         ));
 
         String md = service.siteIndexMarkdown();
@@ -130,7 +185,7 @@ class AgentContentServiceTest {
     @Test
     void articleMarkdown_保存されているMarkdown本文をそのまま含む() {
         String content = "## 見出し\n\n- 項目\n\n```java\nSystem.out.println(\"hi\");\n```";
-        Article article = new Article("id1", "タイトル", content, true, null, NEW);
+        Article article = new Article("id1", "タイトル", content, true, null, NEW, NEW);
 
         String md = service.articleMarkdown(article);
 
@@ -142,7 +197,7 @@ class AgentContentServiceTest {
 
     @Test
     void articleMarkdown_本文がnullでも例外にならない() {
-        Article article = new Article("id1", "タイトル", null, true, null, null);
+        Article article = new Article("id1", "タイトル", null, true, null, null, null);
 
         String md = service.articleMarkdown(article);
 

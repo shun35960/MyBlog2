@@ -54,8 +54,8 @@ class SeriesControllerTest {
     @Test
     void seriesDetail() throws Exception {
         Series series = new Series("s1", "シリーズ1", "## 説明", new Date());
-        Article article1 = new Article("a1", "第1回", "# 本文1", true, "s1", new Date());
-        Article article2 = new Article("a2", "第2回", "# 本文2", true, "s1", new Date());
+        Article article1 = new Article("a1", "第1回", "# 本文1", true, "s1", new Date(), new Date());
+        Article article2 = new Article("a2", "第2回", "# 本文2", true, "s1", new Date(), new Date());
         when(seriesService.findSeriesById("s1")).thenReturn(series);
         when(myBlogService.findPublishedArticlesBySeriesId("s1")).thenReturn(List.of(article1, article2));
 

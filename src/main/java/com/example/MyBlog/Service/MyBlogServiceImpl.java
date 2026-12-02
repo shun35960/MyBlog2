@@ -1,5 +1,6 @@
 package com.example.MyBlog.Service;
 
+import java.util.Date;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
@@ -61,8 +62,8 @@ public class MyBlogServiceImpl implements MyBlogService {
                 article.content(),
                 article.published(),
                 article.seriesId(),
-                existingArticle.createdAt()
-
+                existingArticle.createdAt(),
+                new Date()
         );
         return myBlogRepository.save(updateArticle);
     }

@@ -106,7 +106,15 @@ public class MyBlogController {
         } else if (seriesId != null && seriesId.isBlank()) {
             seriesId = null;
         }
-        return new Article(article.id(), article.title(), article.content(), article.published(), seriesId, article.createdAt());
+        return new Article(
+                article.id(),
+                article.title(),
+                article.content(),
+                article.published(),
+                seriesId,
+                article.createdAt(),
+                article.updatedAt()
+        );
     }
 
 

@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Size;
 
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -30,11 +31,14 @@ public record Article(
         boolean published, //公開状態
         String seriesId, //所属シリーズID(null = 未所属)
         @CreatedDate
-        Date createdAt//作成日時
+        Date createdAt, //作成日時
+        @LastModifiedDate
+        Date updatedAt //更新日時
         ) {
     public static Article newArticle() {
         // 新しい記事を作成するための静的メソッド
-        return new Article(null, "", "", false, null, new Date());
+        Date now = new Date();
+        return new Article(null, "", "", false, null, now, now);
         //新規作成時は下書き(published=false)・シリーズ未所属で作成
     }
 }

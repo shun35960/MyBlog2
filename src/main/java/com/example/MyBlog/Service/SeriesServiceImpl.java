@@ -70,7 +70,8 @@ public class SeriesServiceImpl implements SeriesService {
                     article.content(),
                     article.published(),
                     null,
-                    article.createdAt()
+                    article.createdAt(),
+                    article.updatedAt()
             ));
         }
         seriesRepository.deleteById(id);
