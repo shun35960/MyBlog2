@@ -29,6 +29,7 @@ import com.example.MyBlog.Service.MyBlogService;
 class AgentControllerTest {
 
     private static final Date CREATED_AT = Date.from(Instant.parse("2026-12-01T00:00:00Z"));
+    private static final Date UPDATED_AT = Date.from(Instant.parse("2026-12-02T00:00:00Z"));
 
     @Autowired
     MockMvc mockMvc;
@@ -42,7 +43,7 @@ class AgentControllerTest {
     void sitemap_公開記事とトップページのURLをXMLで返す() throws Exception {
         // Arrange
         when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
-                new Article("id1", "タイトル1", "内容1", true, null, CREATED_AT)
+                new Article("id1", "タイトル1", "内容1", true, null, CREATED_AT, UPDATED_AT)
         ));
 
         // Act & Assert
@@ -51,7 +52,7 @@ class AgentControllerTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_XML))
                 .andExpect(content().string(containsString("<loc>https://p49e.com/</loc>")))
                 .andExpect(content().string(containsString("<loc>https://p49e.com/ViewDescription/id1</loc>")))
-                .andExpect(content().string(containsString("<lastmod>2026-12-01T09:00:00+09:00</lastmod>")));
+                .andExpect(content().string(containsString("<lastmod>2026-12-02T09:00:00+09:00</lastmod>")));
 
         verify(myBlogService).findArticlePublishedTrue();
         verify(myBlogService, never()).findArticlePublishedFalse();
@@ -63,7 +64,7 @@ class AgentControllerTest {
     void llmsTxt_サイト概要と公開記事のリンク一覧を返す() throws Exception {
         // Arrange
         when(myBlogService.findArticlePublishedTrue()).thenReturn(List.of(
-                new Article("id1", "タイトル1", "内容1", true, null, CREATED_AT)
+                new Article("id1", "タイトル1", "内容1", true, null, CREATED_AT, UPDATED_AT)
         ));
 
         // Act & Assert

@@ -7,7 +7,9 @@ import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -60,7 +62,7 @@ public class AgentContentService {
     /**
      * sitemap.xml を生成する(Sitemaps protocol 0.9)。
      * トップページと公開記事の canonical URL を含める。
-     * Article には更新日時が無いため、lastmod には作成日時(createdAt)を使う。
+     * 記事の lastmod には更新日時(updatedAt)を使い、未設定(null)の場合は省略する。
      */
     public String sitemapXml() {
         List<Article> articles = publishedArticlesNewestFirst();
@@ -68,15 +70,15 @@ public class AgentContentService {
         xml.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
         xml.append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
 
-        // トップページの lastmod は最新の公開記事の日時とする
+        // トップページの lastmod は公開記事の最新日時(createdAt / updatedAt の最新)とする
         Optional<Date> latest = articles.stream()
-                .map(Article::createdAt)
-                .filter(date -> date != null)
-                .findFirst();
+                .flatMap(article -> Stream.of(article.createdAt(), article.updatedAt()))
+                .filter(Objects::nonNull)
+                .max(Comparator.naturalOrder());
         appendUrl(xml, homeUrl(), latest.orElse(null));
 
         for (Article article : articles) {
-            appendUrl(xml, articleUrl(article.id()), article.createdAt());
+            appendUrl(xml, articleUrl(article.id()), article.updatedAt());
         }
         xml.append("</urlset>\n");
         return xml.toString();
