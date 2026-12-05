@@ -172,3 +172,9 @@ yarn-error.log*
 # デバッグ用テンプレートファイル
 src/main/resources/templates/DebugMarkdown.html
 /2026-01-05-caveat-the-messages-below-were-generated-by-the-u.txt
+
+# ローカル Gradle ホーム（GRADLE_USER_HOME をリポジトリ内に向けた場合のキャッシュ）
+.gradle-local/
+
+# Javadoc 生成物（./gradlew javadoc の出力先）
+Documents/
