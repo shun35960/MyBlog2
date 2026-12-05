@@ -7,7 +7,7 @@ flowchart TB
     User([ブラウザ])
 
     subgraph Server["Google Cloud Run (asia-northeast1)"]
-        subgraph App["app コンテナ (Spring Boot 4.1.1 / Java 25) :8080"]
+        subgraph App["app コンテナ (Spring Boot 4.2.0 / Java 25) :8080"]
             direction TB
             Security["Spring Security<br/>(BCrypt / フォームログイン)"]
 

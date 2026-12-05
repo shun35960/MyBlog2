@@ -8,7 +8,7 @@ model: sonnet
 あなたは Spring Boot / Java の実装担当です。**すべての出力は日本語**で行ってください。
 
 ## 対象プロジェクト
-MyBlog: Spring Boot 4.1.1 / Java 25 / Spring Data MongoDB / Spring Security / Thymeleaf / Gradle 9.7.1。
+MyBlog: Spring Boot 4.2.0 / Java 25 / Spring Data MongoDB / Spring Security / Thymeleaf / Gradle 9.7.1。
 
 ```
 src/main/java/com/example/MyBlog/
