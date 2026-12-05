@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-MyBlog is a Japanese blog application built with Spring Boot 4.1.1 and Java 25 (LTS). It supports Markdown content creation, user authentication, and has a Scrapbox-inspired design. The application is containerized and deployed to Google Cloud Run.
+MyBlog is a Japanese blog application built with Spring Boot 4.2.0 and Java 25 (LTS). It supports Markdown content creation, user authentication, and has a Scrapbox-inspired design. The application is containerized and deployed to Google Cloud Run.
 
 ## Development Commands
 
@@ -106,7 +106,7 @@ public record Article(String id, String title, String content, boolean published
 
 ## Technology Stack
 
-**Backend**: Java 25 (LTS), Spring Boot 4.1.1, Spring Security, Spring Data MongoDB
+**Backend**: Java 25 (LTS), Spring Boot 4.2.0, Spring Security, Spring Data MongoDB
 **Frontend**: Thymeleaf, Bootstrap 5.3.0, Custom CSS (Scrapbox-inspired)
 **Database**: MongoDB (local dev) / MongoDB Atlas (production)
 **Build**: Gradle 9.7.1 with Java 25 toolchain

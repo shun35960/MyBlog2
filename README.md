@@ -18,7 +18,7 @@ Scrapboxにインスパイアされたデザインの日本語ブログアプリ
 
 ### バックエンド
 - **Java 25 (LTS)** - 最新のJava機能を活用
-- **Spring Boot 4.1.1** - エンタープライズグレードのフレームワーク
+- **Spring Boot 4.2.0** - エンタープライズグレードのフレームワーク
 - **Spring Security** - 認証・認可機能
 - **Spring Data MongoDB** - データアクセス層
 - **Lombok** - ボイラープレートコード削減
