@@ -51,7 +51,7 @@ dependencies {
     testImplementation 'org.springframework.security:spring-security-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
-    implementation "com.webauthn4j:webauthn4j-core:0.32.0.RELEASE"
+    implementation "com.webauthn4j:webauthn4j-core:0.32.1.RELEASE"
     implementation 'com.googlecode.owasp-java-html-sanitizer:owasp-java-html-sanitizer:20261110.1'
     implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
     implementation 'com.auth0:java-jwt:4.6.2'
