@@ -1,5 +1,6 @@
 /* ==========================================================================
-   MyBlog — Editorial Luminous Craft Design System
+   MyBlog — Materia Window Design System (FF7 風 / materia-ui 準拠の試作)
+   - 旧: Editorial Luminous Craft。構造はそのままに配色・窓枠・装飾を差し替え (19. 参照)
    - モダン Web 標準 (modern-web-guidance) 準拠
    - ライト / ダーク両対応 (light-dark() + prefers-color-scheme フォールバック)
    - OS テキストスケール (<meta name="text-scale">), Forced Colors Mode,
@@ -22,116 +23,135 @@
     color-scheme: dark;
   }
 
-  /* --- Raw color tokens (Light / Dark) --- */
-  --bg-page-light: #f6f7fb;
-  --bg-page-dark: #0b0e17;
+  /* --- Raw color tokens (Light = FF7 "Classic Blue" / Dark = FF7 "Midnight") ---
+     materia-ui (@bruceblay/materia-ui-css, MIT) の tokens.css を一次資料に、
+     Config → Window Color のプリセットをライト / ダークへ割り当てている。
+     どちらも暗い窓に白文字で、トグルは「ウィンドウカラーの切替」として働く */
 
-  --bg-surface-light: #ffffff;
-  --bg-surface-dark: #121726;
+  /* 4 隅グラデーションのウィンドウ色 */
+  --win-tl-light: #0000b0;
+  --win-tr-light: #000080;
+  --win-bl-light: #000050;
+  --win-br-light: #000020;
 
-  --bg-surface-subtle-light: #eef0f8;
-  --bg-surface-subtle-dark: #171d2f;
+  --win-tl-dark: #242636;
+  --win-tr-dark: #181a26;
+  --win-bl-dark: #10121c;
+  --win-br-dark: #06070c;
 
-  --bg-surface-elevated-light: #ffffff;
-  --bg-surface-elevated-dark: #1b2238;
+  --bg-page-light: #02030f;
+  --bg-page-dark: #000000;
 
-  --bg-glass-light: rgb(246 247 251 / 0.82);
-  --bg-glass-dark: rgb(11 14 23 / 0.82);
+  --bg-surface-light: #00007a;
+  --bg-surface-dark: #181a26;
 
-  --ink-primary-light: #131722;
-  --ink-primary-dark: #eef1fa;
+  --bg-surface-subtle-light: #000058;
+  --bg-surface-subtle-dark: #10121c;
 
-  --ink-secondary-light: #495169;
-  --ink-secondary-dark: #a6b0cc;
+  --bg-surface-elevated-light: #00008e;
+  --bg-surface-elevated-dark: #1e2030;
 
-  --ink-muted-light: #576078;
-  --ink-muted-dark: #939eb9;
+  --bg-glass-light: rgb(0 0 48 / 0.92);
+  --bg-glass-dark: rgb(8 9 16 / 0.92);
 
-  /* プライマリアクセント: 深く澄んだコバルトインディゴ / ルミナスペリウィンクル */
-  --accent-light: #3645c8;
-  --accent-dark: #93a6ff;
+  /* インク: 白 + 影が基本、ラベルはシアン、数値はイエロー (FF7 ステータス画面) */
+  --ink-primary-light: #f0f0f4;
+  --ink-primary-dark: #f0f0f4;
 
-  --accent-hover-light: #2936ad;
-  --accent-hover-dark: #aebdff;
+  --ink-secondary-light: #d2d5ea;
+  --ink-secondary-dark: #d2d5ea;
 
-  --accent-on-light: #ffffff;
-  --accent-on-dark: #0b1026;
+  --ink-muted-light: #a9adcc;
+  --ink-muted-dark: #a3a6bc;
 
-  --accent-soft-light: #e5e9ff;
-  --accent-soft-dark: #232d57;
+  --accent-light: #38c8e8;
+  --accent-dark: #38c8e8;
 
-  --accent-soft-ink-light: #1e2885;
-  --accent-soft-ink-dark: #dbe2ff;
+  --accent-hover-light: #7cf4ff;
+  --accent-hover-dark: #7cf4ff;
 
-  /* 光彩の差し色 (シアン・ティール) */
-  --luminous-light: #0284c7;
-  --luminous-dark: #38bdf8;
+  --accent-on-light: #000038;
+  --accent-on-dark: #06070c;
 
-  /* 境界線 (入力欄などの非テキスト境界は背景とのコントラスト >= 3:1 を確保) */
-  --border-subtle-light: #dde1ef;
-  --border-subtle-dark: #252d45;
+  --accent-soft-light: #12307a;
+  --accent-soft-dark: #1c2c44;
 
-  --border-strong-light: #6d758c;
-  --border-strong-dark: #6f7a99;
+  --accent-soft-ink-light: #7cf4ff;
+  --accent-soft-ink-dark: #7cf4ff;
+
+  /* 差し色: イエロー (数値・強調) */
+  --luminous-light: #f0e442;
+  --luminous-dark: #f0e442;
+
+  /* 境界線: materia-ui のベベル色を流用 (inner / mid) */
+  --border-subtle-light: #3a3c78;
+  --border-subtle-dark: #34364c;
+
+  --border-strong-light: #989aa8;
+  --border-strong-dark: #989aa8;
 
   /* セマンティックカラー (破壊的操作・成功・警告) */
-  --danger-light: #b91c1c;
-  --danger-dark: #f87171;
+  --danger-light: #ff6464;
+  --danger-dark: #ff6464;
 
-  --danger-on-light: #ffffff;
-  --danger-on-dark: #240709;
+  --danger-on-light: #1a0004;
+  --danger-on-dark: #1a0004;
 
-  --danger-soft-light: #fee2e2;
-  --danger-soft-dark: #3b151a;
+  --danger-soft-light: #4a0a20;
+  --danger-soft-dark: #3a0c16;
 
-  --danger-soft-ink-light: #8f1414;
-  --danger-soft-ink-dark: #fecaca;
+  --danger-soft-ink-light: #ffc4c4;
+  --danger-soft-ink-dark: #ffc4c4;
 
-  --success-light: #15803d;
-  --success-dark: #4ade80;
+  --success-light: #5ce46c;
+  --success-dark: #5ce46c;
 
-  --success-soft-light: #dcfce7;
-  --success-soft-dark: #103322;
+  --success-soft-light: #063a3a;
+  --success-soft-dark: #0c3020;
 
-  --success-soft-ink-light: #14532d;
-  --success-soft-ink-dark: #bbf7d0;
+  --success-soft-ink-light: #b8fcc4;
+  --success-soft-ink-dark: #b8fcc4;
 
-  /* コードブロック (ライトでは落ち着いたダークスレート、ダークでは深いナイトネイビー) */
-  --code-bg-light: #131826;
-  --code-bg-dark: #090c14;
+  /* コードブロック: 窓の内側に掘った暗いペイン */
+  --code-bg-light: #00001c;
+  --code-bg-dark: #050609;
 
-  --code-header-light: #1b2236;
-  --code-header-dark: #111626;
+  --code-header-light: #00003e;
+  --code-header-dark: #10121c;
 
-  --code-ink-light: #e8edf8;
-  --code-ink-dark: #e6ebf7;
+  --code-ink-light: #f0f0f4;
+  --code-ink-dark: #f0f0f4;
 
-  --code-muted-light: #9ca7c4;
-  --code-muted-dark: #8e9ab8;
+  --code-muted-light: #a9adcc;
+  --code-muted-dark: #a3a6bc;
 
-  --inline-code-bg-light: #eaedf7;
-  --inline-code-bg-dark: #1d243b;
+  --inline-code-bg-light: #00003a;
+  --inline-code-bg-dark: #0a0b12;
 
-  --inline-code-ink-light: #24308f;
-  --inline-code-ink-dark: #b8c6ff;
+  --inline-code-ink-light: #7cf4ff;
+  --inline-code-ink-dark: #7cf4ff;
 
-  /* スクロールバー (thumb と track のコントラスト >= 3:1) */
-  --scrollbar-track-light: #eef0f7;
-  --scrollbar-track-dark: #121726;
-  --scrollbar-thumb-light: #717991;
-  --scrollbar-thumb-dark: #6c7696;
+  /* スクロールバー (materia-ui の .mako-scroll 準拠) */
+  --scrollbar-track-light: #262652;
+  --scrollbar-track-dark: #181a26;
+  --scrollbar-thumb-light: #a8a8b4;
+  --scrollbar-thumb-dark: #a8a8b4;
 
-  /* 影 */
-  --shadow-sm-light: 0 1px 2px rgb(19 23 34 / 0.05), 0 1px 3px rgb(19 23 34 / 0.04);
-  --shadow-sm-dark: 0 1px 2px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.3);
+  /* 影 (窓の落ち影。両配色とも黒い地面の上なので濃いめ) */
+  --shadow-sm-light: 0 2px 6px rgb(0 0 0 / 0.6);
+  --shadow-sm-dark: 0 2px 6px rgb(0 0 0 / 0.7);
 
-  --shadow-md-light: 0 8px 24px -6px rgb(19 23 34 / 0.08), 0 2px 6px -1px rgb(19 23 34 / 0.04);
-  --shadow-md-dark: 0 10px 28px -6px rgb(0 0 0 / 0.55), 0 2px 8px -1px rgb(0 0 0 / 0.35);
+  --shadow-md-light: 0 3px 10px rgb(0 0 0 / 0.75);
+  --shadow-md-dark: 0 3px 10px rgb(0 0 0 / 0.8);
 
-  --shadow-lg-light: 0 20px 44px -12px rgb(19 23 34 / 0.16), 0 6px 16px -4px rgb(19 23 34 / 0.08);
-  --shadow-lg-dark: 0 24px 48px -12px rgb(0 0 0 / 0.7), 0 8px 20px -4px rgb(0 0 0 / 0.45);
+  --shadow-lg-light: 0 10px 28px rgb(0 0 0 / 0.8);
+  --shadow-lg-dark: 0 10px 28px rgb(0 0 0 / 0.85);
 
   /* --- Resolved semantic tokens (Fallback for browsers without light-dark()) --- */
+  --win-tl: var(--win-tl-light);
+  --win-tr: var(--win-tr-light);
+  --win-bl: var(--win-bl-light);
+  --win-br: var(--win-br-light);
   --bg-page: var(--bg-page-light);
   --bg-surface: var(--bg-surface-light);
   --bg-surface-subtle: var(--bg-surface-subtle-light);
@@ -168,6 +188,10 @@
   --shadow-lg: var(--shadow-lg-light);
 
   @media (prefers-color-scheme: dark) {
+    --win-tl: var(--win-tl-dark);
+    --win-tr: var(--win-tr-dark);
+    --win-bl: var(--win-bl-dark);
+    --win-br: var(--win-br-dark);
     --bg-page: var(--bg-page-dark);
     --bg-surface: var(--bg-surface-dark);
     --bg-surface-subtle: var(--bg-surface-subtle-dark);
@@ -206,6 +230,10 @@
 
   /* light-dark() 対応ブラウザでは <meta name="color-scheme"> の上書きにも自動追従 */
   @supports (color: light-dark(white, black)) {
+    --win-tl: light-dark(var(--win-tl-light), var(--win-tl-dark));
+    --win-tr: light-dark(var(--win-tr-light), var(--win-tr-dark));
+    --win-bl: light-dark(var(--win-bl-light), var(--win-bl-dark));
+    --win-br: light-dark(var(--win-br-light), var(--win-br-dark));
     --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
     --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
     --bg-surface-subtle: light-dark(var(--bg-surface-subtle-light), var(--bg-surface-subtle-dark));
@@ -256,13 +284,60 @@
   --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont,
     'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans JP', monospace;
+  /* ピクセルフォントは英数字のラベル・ロゴにだけ使う。日本語グリフは持たないので
+     和文は後続の --font-sans に自動で落ちる (読み込み失敗時も monospace で崩れない) */
+  --font-pixel: 'Silkscreen', var(--font-mono);
+  --font-pixel-num: 'Press Start 2P', var(--font-mono);
 
-  /* --- Radius --- */
-  --radius-xs: 0.375rem;
-  --radius-sm: 0.625rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
+  /* --- Materia UI: ウィンドウ枠・インク・オーブ (materia-ui tokens.css 準拠) --- */
+  --mako-border-outer: #101016;
+  --mako-border-slope: #7e808a;
+  --mako-border-light: #eceef2;
+  --mako-border-mid: #989aa8;
+  --mako-border-inner: #44466c;
+  --mako-border-shadow: #181a48;
+  --mako-ink-label: #38c8e8;
+  --mako-ink-label-hi: #7cf4ff;
+  --mako-ink-yellow: #f0e442;
+  --mako-text-shadow: 2px 2px 0 #000000;
+  /* 本文は長文なので影を弱め、にじみで字形が潰れないようにする */
+  --mako-text-shadow-body: 1px 1px 0 rgb(0 0 0 / 0.7);
+
+  /* 4 隅グラデーションの窓背景 */
+  --mako-window-bg:
+    radial-gradient(ellipse 95% 95% at 0% 0%, var(--win-tl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 0%, var(--win-tr) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 0% 100%, var(--win-bl) 0%, transparent 74%),
+    radial-gradient(ellipse 95% 95% at 100% 100%, var(--win-br) 0%, transparent 74%),
+    linear-gradient(135deg, var(--win-tl), var(--win-br));
+  /* 白〜銀の二重ベベル (border 2px の内外に box-shadow を重ねる) */
+  --mako-bevel:
+    inset 0 0 0 1px var(--mako-border-mid),
+    inset 0 0 0 2px var(--mako-border-inner),
+    inset 0 0 0 3px var(--mako-border-shadow),
+    0 0 0 1px var(--mako-border-slope),
+    0 0 0 2px var(--mako-border-outer);
+  --mako-bevel-sm:
+    inset 0 0 0 1px var(--mako-border-inner),
+    0 0 0 1px var(--mako-border-outer);
+
+  /* ゲージ: HP 風 (緑) / MP 風 (青紫) */
+  --mako-gauge-hp: linear-gradient(90deg, #138a3c 0%, #5ce46c 60%, #c8ffd0 100%);
+  --mako-gauge-mp: linear-gradient(90deg, #3a2ad8 0%, #7a6cff 55%, #d4ccff 100%);
+
+  /* マテリアのオーブ色 (radial-gradient のカラーストップ: hi / mid / lo) */
+  --orb-green: #c8ffd0 16%, #3ccf58 50%, #0a5a22 100%;
+  --orb-blue: #c4d4ff 16%, #4a7cff 50%, #0c1c78 100%;
+  --orb-yellow: #fffbd0 16%, #e8d630 50%, #6a5a06 100%;
+  --orb-purple: #ecd4ff 16%, #a65cf0 50%, #3a0e70 100%;
+  --orb-red: #ffd0d0 16%, #f04646 50%, #6a0a0a 100%;
+
+  /* --- Radius (FF7 の窓は角がわずかに丸い程度) --- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
   --radius-full: 9999px;
 
   /* --- Motion --- */
@@ -355,10 +430,12 @@ body {
   text-align: start;
   color: var(--ink-primary);
   background-color: var(--bg-page);
+  /* FF7 の黒い地面に、窓色をわずかに滲ませる */
   background-image:
-    radial-gradient(60rem 36rem at 12% -8%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 65%),
-    radial-gradient(48rem 32rem at 92% 4%, color-mix(in oklab, var(--luminous) 8%, transparent), transparent 62%);
+    radial-gradient(60rem 36rem at 12% -8%, color-mix(in oklab, var(--win-tl) 28%, transparent), transparent 65%),
+    radial-gradient(48rem 32rem at 92% 4%, color-mix(in oklab, var(--win-tr) 22%, transparent), transparent 62%);
   background-repeat: no-repeat;
+  text-shadow: var(--mako-text-shadow-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -2457,7 +2534,744 @@ select.field-control {
 }
 
 /* --------------------------------------------------------------------------
-   19. Responsive Breakpoints (em ベースでテキスト拡大時にも安全にリフロー)
+   19. Materia UI Layer (FF7 風ウィンドウ・メニューコマンド・マテリア)
+   - 一次資料: materia-ui (@bruceblay/materia-ui-css, MIT) の tokens.css / base.css
+   - 既存コンポーネントの見た目だけを上書きする層。class / id のフックは変更しない
+   - 本文の字サイズ・行間は上の 12. のまま (可読性を優先)
+   -------------------------------------------------------------------------- */
+
+/* 19-1. ウィンドウ: サイトの面をすべて「4 隅グラデ + 白〜銀の二重ベベル」の窓に統一 */
+.hero-banner,
+.card,
+.article-surface,
+.series-toc,
+.series-article-entry,
+.surface-card,
+.empty-state,
+.admin-bar,
+.editor-main,
+.editor-panel,
+.accordion-panel,
+.nb-dialog {
+  background: var(--mako-window-bg);
+  border: 2px solid var(--mako-border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--mako-bevel), var(--shadow-md);
+  color: var(--ink-primary);
+}
+
+.hero-banner::before,
+.hero-banner::after,
+.card::before {
+  display: none;
+}
+
+/* 見出し・タイトルは FF7 のメニュー文字と同じくくっきりした黒影 */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.page-title,
+.card-title,
+.brand-text,
+.btn {
+  text-shadow: var(--mako-text-shadow);
+}
+
+/* 等幅・入力系は影を付けない (コードの字形と入力中の文字を潰さない) */
+pre,
+code,
+kbd,
+samp,
+.field-control,
+.copy-button,
+.copy-tip {
+  text-shadow: none;
+}
+
+/* 19-2. 共通パーツ: ▸ ポインタ / マテリアのオーブ */
+@keyframes mako-pointer-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: -3px 0;
+  }
+}
+
+.nav-link::after,
+.series-toc-link::before,
+.card-title::before,
+.footer-links a::before {
+  content: '▸';
+  content: '▸' / '';
+  color: var(--mako-border-light);
+  text-shadow: var(--mako-text-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link:is(:hover, :focus-visible)::after,
+  .series-toc-link:is(:hover, :focus-visible)::before,
+  .card:has(a.card-link:is(:hover, :focus-visible)) .card-title::before,
+  .footer-links a:is(:hover, :focus-visible)::before {
+    animation: mako-pointer-bob 0.8s steps(2, end) infinite;
+  }
+}
+
+/* オーブ: --orb にカラーストップを渡して色を変える (既定は緑 = 魔法マテリア) */
+.nav-link::before,
+.hero-eyebrow::before,
+.section-heading h2::before,
+.series-toc-title::before,
+.article-content h2::before,
+.status-dot {
+  --orb: var(--orb-green);
+  background: radial-gradient(circle at 34% 30%, #ffffff 0 7%, var(--orb));
+  border-radius: var(--radius-full);
+  box-shadow:
+    0 0 0 1px var(--mako-border-outer),
+    0 1px 3px rgb(0 0 0 / 0.7);
+}
+
+/* 19-3. ヘッダー: 画面上端に貼り付いた横長の窓 */
+.site-header {
+  background: var(--mako-window-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-block-end: 2px solid var(--mako-border-light);
+  box-shadow:
+    inset 0 -1px 0 var(--mako-border-mid),
+    inset 0 -2px 0 var(--mako-border-inner),
+    0 1px 0 var(--mako-border-slope),
+    0 2px 0 var(--mako-border-outer);
+}
+
+.site-header.is-scrolled {
+  border-block-end-color: var(--mako-border-light);
+  box-shadow:
+    inset 0 -1px 0 var(--mako-border-mid),
+    inset 0 -2px 0 var(--mako-border-inner),
+    0 1px 0 var(--mako-border-slope),
+    0 2px 0 var(--mako-border-outer),
+    var(--shadow-md);
+}
+
+.site-brand,
+.site-brand:hover {
+  color: var(--ink-primary);
+}
+
+/* ロゴマーク: 青いマテリア (サポート) に N を刻む */
+.brand-mark {
+  --orb: var(--orb-blue);
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 34% 30%, #ffffff 0 6%, var(--orb));
+  box-shadow:
+    0 0 0 2px var(--mako-border-outer),
+    0 0 0 3px var(--mako-border-mid),
+    0 2px 6px rgb(0 0 0 / 0.7);
+}
+
+.brand-mark svg {
+  filter: drop-shadow(1px 1px 0 rgb(0 0 0 / 0.8));
+}
+
+.brand-stack {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.brand-text {
+  letter-spacing: 0.02em;
+}
+
+/* 英字サブロゴだけピクセルフォント */
+.brand-sub {
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--mako-ink-label);
+}
+
+/* ナビ: オーブ付きのメニュー項目。ホバー / 現在ページで ▸ ポインタ */
+.nav-link {
+  --orb: var(--orb-green);
+  padding-inline: 1.25rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+}
+
+.nav-link[data-nav-match="series"] {
+  --orb: var(--orb-blue);
+}
+
+.nav-link[data-nav-match="about"] {
+  --orb: var(--orb-yellow);
+}
+
+.nav-link::before,
+.nav-link[aria-current="page"]::before {
+  content: '';
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.nav-link::before {
+  --orb: inherit;
+}
+
+.nav-link::after {
+  position: absolute;
+  inset-inline-start: 0.2rem;
+  inset-block-start: 50%;
+  margin-block-start: -0.8em;
+  line-height: 1.6;
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+.nav-link:is(:hover, :focus-visible, [aria-current="page"])::after {
+  opacity: 1;
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--mako-ink-label-hi);
+  background-color: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px var(--mako-border-inner);
+}
+
+/* テーマ切替: 小さな窓のボタン (ウィンドウカラー Classic Blue ⇄ Midnight) */
+.icon-button {
+  border: 2px solid var(--mako-border-light);
+  border-radius: var(--radius-sm);
+  background: var(--mako-window-bg);
+  color: var(--ink-primary);
+  box-shadow: var(--mako-bevel-sm);
+}
+
+.icon-button:hover {
+  border-color: #ffffff;
+  background: var(--mako-border-light);
+  color: var(--win-bl-light);
+}
+
+/* 読書進捗: HP バー風の緑ゲージ */
+.reading-progress {
+  inset-block-start: calc(var(--header-height) + 2px);
+  block-size: 5px;
+  background: var(--mako-gauge-hp);
+  box-shadow:
+    0 1px 0 #000000,
+    0 0 8px rgb(92 228 108 / 0.45);
+}
+
+/* 19-4. ヒーロー・ページ見出し・メタ情報 */
+.hero-eyebrow {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--mako-ink-label);
+  text-shadow: var(--mako-text-shadow);
+}
+
+.hero-eyebrow::before {
+  --orb: var(--orb-yellow);
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+
+.hero-lead {
+  color: var(--ink-secondary);
+}
+
+/* 記事・シリーズ詳細のタイトル下に MP バー風の細い下線 (装飾のみ) */
+.reading-container > .page-header::after {
+  content: '';
+  display: block;
+  inline-size: min(16rem, 60%);
+  block-size: 3px;
+  margin-block-start: 1rem;
+  background: var(--mako-gauge-mp);
+  box-shadow: 0 1px 0 #000000;
+}
+
+.breadcrumb-list {
+  color: var(--ink-muted);
+}
+
+.breadcrumb-list li + li::before {
+  content: '▸';
+  content: '▸' / '';
+  color: var(--mako-border-mid);
+}
+
+.breadcrumb-list a {
+  color: var(--mako-ink-label);
+}
+
+.breadcrumb-list a:hover {
+  color: var(--mako-ink-label-hi);
+}
+
+/* 日付・件数などの数値はイエロー (FF7 ステータス画面の数値色) */
+.meta-date,
+.section-count {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--mako-ink-yellow);
+}
+
+.section-heading h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-heading h2::before {
+  content: '';
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  border-radius: var(--radius-xs);
+}
+
+.status-pill--admin .status-dot {
+  --orb: var(--orb-blue);
+}
+
+.status-pill--draft .status-dot {
+  --orb: var(--orb-purple);
+}
+
+.status-dot {
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+}
+
+/* 19-5. ボタン: メニューコマンド風 (枠 + ホバーで白黒反転) */
+.btn {
+  border: 2px solid var(--mako-border-light);
+  border-radius: var(--radius-sm);
+  background: var(--mako-window-bg);
+  color: var(--ink-primary);
+  box-shadow: var(--mako-bevel-sm), var(--shadow-sm);
+  letter-spacing: 0.02em;
+}
+
+.btn:hover {
+  border-color: #ffffff;
+  background: var(--mako-border-light);
+  color: var(--win-bl-light);
+  text-shadow: none;
+  box-shadow: 0 0 0 1px var(--mako-border-outer), var(--shadow-sm);
+}
+
+.btn-primary {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.14), transparent 55%),
+    var(--mako-window-bg);
+  color: var(--mako-ink-label-hi);
+}
+
+.btn-ghost {
+  border-color: var(--mako-border-mid);
+  background: rgb(0 0 0 / 0.28);
+  box-shadow: none;
+}
+
+.btn-danger {
+  border-color: #ffc4c4;
+  background: linear-gradient(135deg, #941628, #440814 60%, #20040a);
+  color: #ffffff;
+}
+
+.btn-danger-soft {
+  border-color: var(--danger);
+  background: rgb(0 0 0 / 0.28);
+  color: var(--danger-soft-ink);
+  box-shadow: none;
+}
+
+.btn-danger:hover,
+.btn-danger-soft:hover {
+  border-color: #ffffff;
+  background: #ffd0d0;
+  color: #440814;
+}
+
+/* 19-6. カード: 窓 + ホバーでタイトル左に ▸ */
+.card:has(a.card-link:hover) {
+  border-color: #ffffff;
+  box-shadow:
+    var(--mako-bevel),
+    0 0 0 4px rgb(56 200 232 / 0.28),
+    var(--shadow-lg);
+}
+
+.card:has(a.card-link:hover) .card-link {
+  color: var(--mako-ink-label-hi);
+}
+
+/* a.card-link::after のクリック領域をカード全体に保つため、title は position を持たせない */
+.card-title {
+  display: flex;
+  align-items: flex-start;
+}
+
+.card-title::before {
+  flex: none;
+  inline-size: 1rem;
+  margin-inline-start: -1rem;
+}
+
+.card:has(a.card-link:is(:hover, :focus-visible)) .card-title::before {
+  opacity: 1;
+}
+
+.card-footer {
+  border-block-start: 1px solid var(--mako-border-inner);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+.card-read-hint {
+  color: var(--mako-ink-label);
+}
+
+.chip {
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--mako-border-mid);
+  background-color: rgb(0 0 0 / 0.3);
+  color: var(--mako-ink-label-hi);
+}
+
+.chip:hover {
+  border-color: #ffffff;
+  background-color: var(--mako-border-light);
+  color: var(--win-bl-light);
+  text-shadow: none;
+}
+
+.chip-static {
+  border-radius: var(--radius-xs);
+  border-color: var(--mako-border-inner);
+  background-color: rgb(0 0 0 / 0.3);
+  color: var(--mako-ink-yellow);
+}
+
+/* 空状態のアイコン: 空のマテリア穴 */
+.empty-state {
+  color: var(--ink-secondary);
+}
+
+.empty-state-icon {
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 50% 40%, #1c1e38, #000000 75%);
+  color: var(--mako-ink-label);
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.8),
+    0 0 0 2px var(--mako-border-mid),
+    0 0 0 3px var(--mako-border-outer);
+}
+
+/* 19-7. 記事本文 */
+hr,
+.article-content hr {
+  block-size: 3px;
+  border: 0;
+  background: linear-gradient(to bottom, #181828 0%, #e8e8ee 45%, #363862 100%);
+}
+
+.article-content h2 {
+  position: relative;
+  padding-inline-start: 1.55rem;
+  border-inline-start: 0;
+  border-block-end: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--mako-border-light), var(--mako-border-inner) 60%, transparent) 1;
+}
+
+.article-content h2::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.35em;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+}
+
+.article-content h3 {
+  color: var(--mako-ink-label-hi);
+}
+
+.article-content strong {
+  color: var(--mako-ink-yellow);
+}
+
+.article-content mark {
+  background-color: rgb(240 228 66 / 0.2);
+  color: var(--mako-ink-yellow);
+}
+
+.article-content blockquote {
+  border-inline-start: 3px solid var(--mako-border-mid);
+  background-color: rgb(0 0 0 / 0.28);
+  box-shadow: inset 0 0 0 1px var(--mako-border-inner);
+}
+
+.article-content img {
+  border: 2px solid var(--mako-border-light);
+  box-shadow: var(--mako-bevel-sm), var(--shadow-sm);
+}
+
+.article-content :not(pre) > code {
+  box-shadow: inset 0 0 0 1px var(--mako-border-inner);
+}
+
+/* コードブロック: 窓の中に掘った暗いペイン */
+.article-content pre,
+.code-block {
+  border: 2px solid var(--mako-border-mid);
+  box-shadow:
+    inset 0 0 0 1px var(--mako-border-shadow),
+    0 0 0 1px var(--mako-border-outer);
+}
+
+.code-block pre {
+  border: 0;
+  box-shadow: none;
+}
+
+.code-block-header {
+  border-block-end: 1px solid var(--mako-border-inner);
+}
+
+.code-lang {
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--mako-ink-label);
+}
+
+.copy-button {
+  border: 1px solid var(--mako-border-mid);
+  border-radius: var(--radius-xs);
+}
+
+.copy-button:hover {
+  border-color: #ffffff;
+  background-color: var(--mako-border-light);
+  color: var(--win-bl-light);
+}
+
+.table-scroll {
+  border: 2px solid var(--mako-border-mid);
+}
+
+.article-content th,
+.article-content td {
+  border-block-end-color: var(--mako-border-inner);
+}
+
+.article-content th {
+  color: var(--mako-ink-label);
+  background-color: rgb(0 0 0 / 0.3);
+}
+
+/* 19-8. シリーズ目次・連結表示 */
+.series-toc-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  color: var(--mako-ink-label);
+  text-shadow: var(--mako-text-shadow);
+}
+
+.series-toc-title::before {
+  --orb: var(--orb-purple);
+  content: '';
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.series-toc-link {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  color: var(--ink-primary);
+}
+
+.series-toc-link::before {
+  position: absolute;
+  inset-inline-start: 0.35rem;
+}
+
+.series-toc-link:hover {
+  background-color: rgb(255 255 255 / 0.08);
+  color: var(--mako-ink-label-hi);
+}
+
+.series-toc-link:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.series-toc-num {
+  font-family: var(--font-pixel-num);
+  font-size: 0.7rem;
+  color: var(--mako-ink-yellow);
+  text-shadow: var(--mako-text-shadow);
+}
+
+.series-article-kicker {
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--mako-ink-label);
+}
+
+/* 各パートの見出し下は MP バー風のレール */
+.series-article-header {
+  position: relative;
+  border-block-end: 0;
+}
+
+.series-article-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 3px;
+  background: var(--mako-gauge-mp);
+  box-shadow: 0 1px 0 #000000;
+}
+
+/* 19-9. フォーム */
+.field-label {
+  color: var(--mako-ink-label);
+}
+
+.field-control {
+  border: 2px solid var(--mako-border-mid);
+  border-radius: var(--radius-sm);
+  background-color: rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.7);
+}
+
+.field-control:hover {
+  border-color: var(--mako-border-light);
+}
+
+.field-control:focus {
+  background-color: rgb(0 0 0 / 0.45);
+  border-color: var(--mako-border-light);
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 0.7),
+    0 0 0 3px rgb(56 200 232 / 0.45);
+}
+
+select.field-control option {
+  background-color: var(--bg-surface-subtle);
+  color: var(--ink-primary);
+}
+
+.password-toggle:hover {
+  background-color: var(--mako-border-light);
+  color: var(--win-bl-light);
+}
+
+.choice-card {
+  border-color: var(--mako-border-inner);
+  background-color: rgb(0 0 0 / 0.28);
+}
+
+.choice-card:has(> input:checked) {
+  border-color: var(--mako-border-light);
+}
+
+.drop-zone {
+  border-color: var(--mako-border-mid);
+  background-color: rgb(0 0 0 / 0.28);
+}
+
+.progress {
+  border-radius: 0;
+  background-color: #141638;
+  box-shadow: 0 1px 0 #000000;
+}
+
+.progress-bar {
+  border-radius: 0;
+  background: var(--mako-gauge-hp);
+}
+
+/* 19-10. 管理バー・ダイアログ */
+.admin-nav-link {
+  border-radius: var(--radius-sm);
+}
+
+.admin-nav-link:hover {
+  background-color: rgb(255 255 255 / 0.08);
+}
+
+/* 19-11. フッター: 画面下端の横長の窓 */
+.site-footer {
+  background: var(--mako-window-bg);
+  border-block-start: 2px solid var(--mako-border-light);
+  box-shadow:
+    inset 0 1px 0 var(--mako-border-mid),
+    inset 0 2px 0 var(--mako-border-inner),
+    0 -1px 0 var(--mako-border-slope),
+    0 -2px 0 var(--mako-border-outer);
+}
+
+.footer-copy {
+  color: var(--ink-primary);
+}
+
+.footer-tagline {
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--mako-ink-label);
+}
+
+.footer-links a {
+  position: relative;
+}
+
+.footer-links a::before {
+  position: absolute;
+  inset-inline-start: -0.9rem;
+}
+
+.footer-links a:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.footer-links a:hover {
+  color: var(--mako-ink-label-hi);
+}
+
+/* --------------------------------------------------------------------------
+   20. Responsive Breakpoints (em ベースでテキスト拡大時にも安全にリフロー)
    -------------------------------------------------------------------------- */
 
 @media (max-width: 58em) {
@@ -2472,8 +3286,13 @@ select.field-control {
   }
 
   .nav-link {
-    padding: 0.35rem 0.65rem;
+    /* 左側は ▸ ポインタの置き場として残す */
+    padding: 0.35rem 0.65rem 0.35rem 1.1rem;
     font-size: 0.85rem;
+  }
+
+  .nav-link::after {
+    inset-inline-start: 0.1rem;
   }
 
   .choice-grid {
@@ -2487,7 +3306,7 @@ select.field-control {
 }
 
 /* --------------------------------------------------------------------------
-   20. Accessibility: Reduced Motion & Forced Colors Mode
+   21. Accessibility: Reduced Motion & Forced Colors Mode
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2543,5 +3362,37 @@ select.field-control {
 
   .reading-progress {
     background: Highlight;
+  }
+
+  /* Materia レイヤーのグラデーション窓・オーブはシステム配色に置き換える */
+  .site-header,
+  .site-footer,
+  .hero-banner,
+  .card,
+  .article-surface,
+  .series-toc,
+  .series-article-entry,
+  .surface-card,
+  .empty-state,
+  .admin-bar,
+  .editor-main,
+  .editor-panel,
+  .accordion-panel,
+  .nb-dialog,
+  .icon-button,
+  .btn {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .btn,
+  .icon-button {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .series-article-header::after,
+  .reading-container > .page-header::after {
+    background: CanvasText;
   }
 }
