@@ -1826,9 +1826,37 @@ hr {
   flex-shrink: 0;
 }
 
+/*
+ * グリッドの暗黙トラック (auto) とグリッドアイテムの min-width: auto が組み合わさると、
+ * 本文中の pre (white-space: pre) の最長行までトラックが広がり、モバイルでページ全体が横にあふれる。
+ * トラックを minmax(0, 1fr) に固定し、本文の面も 0 まで縮めるようにして、
+ * 長いコード・表は各要素の横スクロールに任せる。
+ */
 .series-entries {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
+}
+
+.series-toc-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.series-toc-link > span:last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.article-surface,
+.series-article-entry,
+.article-content {
+  min-inline-size: 0;
+}
+
+.article-content pre,
+.code-block,
+.table-scroll {
+  max-inline-size: 100%;
 }
 
 .series-article-entry {
